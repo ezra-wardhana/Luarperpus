@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luarperpus</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Blue Navbar -->
+    <header class="top-navbar-blue">
+        <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo-box">
+                Luarperpus
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-warning btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#newDiscussionModal">
+                    <i class="bi bi-pencil-square me-1"></i>Buat Diskusi Baru
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Layout: Sidebar + Main Content -->
+    <div class="app-layout-wrapper">
+        
+        <!-- SIDEBAR PENGGUNA -->
+        <aside class="app-sidebar">
+            <a href="user-beranda.html" class="sidebar-btn">
+                <i class="bi bi-house-door-fill"></i> BERANDA
+            </a>
+            <a href="user-tantangan.html" class="sidebar-btn">
+                <i class="bi bi-trophy-fill"></i> TANTANGAN
+            </a>
+            <a href="user-diskusi.html" class="sidebar-btn active">
+                <i class="bi bi-chat-left-dots-fill"></i> DISKUSI
+            </a>
+            <a href="user-perpustakaan.html" class="sidebar-btn">
+                <i class="bi bi-bookshelf"></i> PERPUSTAKAAN
+            </a>
+            <a href="user-disimpan.html" class="sidebar-btn">
+                <i class="bi bi-bookmark-heart-fill"></i> DISIMPAN
+            </a>
+            <a href="#" class="sidebar-btn sidebar-btn-account" data-bs-toggle="modal" data-bs-target="#userAccountModal">
+                <i class="bi bi-person-badge-fill"></i> AKUN
+            </a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main-content">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="content-section-title mb-0">Forum Diskusi</h2>
+                </div>
+            </div>
+
+            <!-- Feed Thread Diskusi -->
+            <div class="row">
+                <div class="col-lg-8" id="userDiscussionsFeed">
+                    <!-- Rendered via App.initUserDiskusi() -->
+                </div>
+
+                <!-- Info Sidebar Pedoman Komunitas -->
+                <div class="col-lg-4">
+                    <div class="p-3 bg-white rounded-3 shadow-sm border mb-3">
+                        <h6 class="fw-bold text-dark mb-2"><i class="bi bi-shield-check text-success me-2"></i>Pedoman Diskusi Aman</h6>
+                        <ul class="small text-muted ps-3 mb-0">
+                            <li class="mb-1">Hormati perbedaan interpretasi karya sastra.</li>
+                            <li class="mb-1"><strong>Wajib</strong> aktifkan penanda <em>Spoiler</em> saat membahas bab akhir/ending.</li>
+                            <li class="mb-1">Dilarang membagikan link bajakan PDF/e-book ilegal.</li>
+                            <li>Gunakan tombol "Laporkan ke Admin" jika menemukan pelanggaran.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Buat Diskusi Baru -->
+    <div class="modal fade" id="newDiscussionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Mulai Topik Diskusi Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="event.preventDefault(); App.submitNewDiscussionFromModal();">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Buku yang Dibahas</label>
+                            <input type="text" id="newDiscBookTitle" class="form-control" placeholder="Contoh: Bumi Manusia" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Judul Diskusi</label>
+                            <input type="text" id="newDiscTitle" class="form-control" placeholder="Contoh: Makna simbolis surat Biru Laut..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Isi Pendapat / Pertanyaan</label>
+                            <textarea id="newDiscContent" class="form-control" rows="3" placeholder="Tuliskan pandangan Anda..." required></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="newDiscSpoiler">
+                            <label class="form-check-label small" for="newDiscSpoiler">
+                                Postingan mengandung bocoran alur cerita (<strong>Spoiler</strong>)
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Terbitkan ke Forum</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="replyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="replyModalTitle">Tanggapan</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="replyList" class="mb-3"></div>
+                <textarea id="replyInput" class="form-control mb-2" rows="2" placeholder="Tulis tanggapan..."></textarea>
+                <button class="btn btn-primary w-100 fw-bold" onclick="App.submitReply()">Kirim Tanggapan</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Profil Akun Pengguna -->
+    <div class="modal fade" id="userAccountModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Akun Anda</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIbLnr8-3ZlGD7AB7TwXHhHdgujtsrXLmdI8laFLml5w&s=10" class="rounded-circle shadow-sm mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+                    <h5 class="fw-bold mb-1">User</h5>
+                    <p class="text-muted small mb-3">user@luarperpus.com</p>
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-primary" id="accPoints">1.850</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Poin</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-success" id="accBooks">4</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Buku Selesai</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-warning" id="accRanks">#4</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Leaderboard</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        App.submitNewDiscussionFromModal = function() {
+            const bookTitle = document.getElementById('newDiscBookTitle').value.trim();
+            const title = document.getElementById('newDiscTitle').value.trim();
+            const content = document.getElementById('newDiscContent').value.trim();
+            const hasSpoiler = document.getElementById('newDiscSpoiler').checked;
+
+            if (title && content) {
+                const books = DB.get(STORAGE_KEYS.BOOKS);
+                const match = books.find(
+                    (b) => b.title.toLowerCase() === bookTitle.toLowerCase()
+                );
+                
+                const discussions = DB.get(STORAGE_KEYS.DISCUSSIONS);
+                discussions.unshift({
+                    id: 'd_' + Date.now(),
+                    bookId: match ? match.id : null,
+                    bookTitle: bookTitle,
+                    author: 'Anda (Pengguna Aktif)',
+                    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+                    title: title,
+                    content: content,
+                    category: 'Bedah Buku',
+                    hasSpoiler: hasSpoiler,
+                    likes: 0,
+                    replies: [],
+                    createdAt: 'Hari ini'
+                });
+                DB.set(STORAGE_KEYS.DISCUSSIONS, discussions);
+                alert("Diskusi baru berhasil diterbitkan!");
+                location.reload();
+            }
+        };
+    </script>
+</body>
+</html>

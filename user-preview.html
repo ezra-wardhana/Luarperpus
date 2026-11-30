@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luarperpus</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Blue Navbar -->
+    <header class="top-navbar-blue">
+        <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo-box">
+                Luarperpus
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="user-beranda.html" class="btn btn-light btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Layout: Sidebar + Main Content (Gambar 4 & 5) -->
+    <div class="app-layout-wrapper">
+        
+        <!-- SIDEBAR PENGGUNA -->
+        <aside class="app-sidebar">
+            <a href="user-beranda.html" class="sidebar-btn">
+                <i class="bi bi-house-door-fill"></i> BERANDA
+            </a>
+            <a href="user-tantangan.html" class="sidebar-btn">
+                <i class="bi bi-trophy-fill"></i> TANTANGAN
+            </a>
+            <a href="user-diskusi.html" class="sidebar-btn">
+                <i class="bi bi-chat-left-dots-fill"></i> DISKUSI
+            </a>
+            <a href="user-perpustakaan.html" class="sidebar-btn">
+                <i class="bi bi-bookshelf"></i> PERPUSTAKAAN
+            </a>
+            <a href="user-disimpan.html" class="sidebar-btn">
+                <i class="bi bi-bookmark-heart-fill"></i> DISIMPAN
+            </a>
+            <a href="#" class="sidebar-btn sidebar-btn-account" data-bs-toggle="modal" data-bs-target="#userAccountModal">
+                <i class="bi bi-person-badge-fill"></i> AKUN
+            </a>
+        </aside>
+
+        <!-- MAIN CONTENT (Sesuai Rencana Sistem - Pengguna: Tampilan Preview Buku, Gambar 5) -->
+        <main class="app-main-content">
+            
+            <!-- Preview Card Wrapper Sesuai Gambar 5 -->
+            <div class="preview-book-wrapper mt-2">
+                <div class="row align-items-center">
+                    
+                    <!-- Sisi Kiri: -->
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <div class="d-flex justify-content-center">
+                            <img id="previewCoverImage"
+                                src=""
+                                alt="PLACEHOLDER COVER"
+                                class="preview-cover-img"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: JUDUL, PENULIS, DLL (7rb disukai) & Fitur Khusus Pengguna -->
+                    <div class="col-lg-8">
+                        <div class="p-4 bg-white rounded-3 shadow-sm">
+                            <h3 class="fw-bold text-dark mb-1" id="previewTitleText">Bumi Manusia</h3>
+                            <p class="text-secondary fw-semibold mb-2" id="previewAuthorText">Pramoedya Ananta Toer (1980) - Sastra Sejarah</p>
+                            
+                            <p class="small text-muted mb-4" id="previewSynopsisText" style="line-height: 1.5;">
+                                Sinopsis lengkap buku...
+                            </p>
+
+                            <!-- Kotak Fitur Khusus Pengguna Sesuai Outline -->
+                            <div class="p-3 bg-light rounded-3 mb-3 border">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <!-- Like + jumlah like -->
+                                    <button class="btn btn-outline-danger text-dark fw-bold py-2" id="btnLike" onclick="App.handleLikeCurrentBook()">
+                                        <i class="bi bi-heart me-1"></i><span id="previewLikesCount">0</span>
+                                    </button>
+
+                                    <!-- Diskusi -->
+                                    <button class="btn btn-outline-primary fw-bold py-2" onclick="App.goToDiscussionCurrentBook()">
+                                        <i class="bi bi-chat-left-dots"></i>
+                                    </button>
+
+                                    <!-- Rating -->
+                                    <button id="btnRateBook" class="btn btn-outline-warning text-dark fw-bold py-2" onclick="App.openRatingModal()">
+                                        <i class="bi bi-star me-1"></i><span id="previewRatingValue">-</span>
+                                    </button>
+
+                                    <!-- Simpan -->
+                                    <button id="btnSaveFavorite" class="btn btn-outline-warning fw-bold py-2" onclick="App.handleSaveCurrentBook()">
+                                        <i class="bi bi-bookmark-plus me-2"></i> SIMPAN
+                                    </button>
+
+                                    <a href="user-beranda.html" class="btn btn-secondary w-100 py-2 fw-bold">
+                                        <i class="bi bi-check2-circle me-1"></i>Selesai Preview
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Profil Akun Pengguna -->
+    <div class="modal fade" id="userAccountModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Akun Anda</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIbLnr8-3ZlGD7AB7TwXHhHdgujtsrXLmdI8laFLml5w&s=10" class="rounded-circle shadow-sm mb-3" style="width: 80px; height: 80px; object-fit: cover;">
+                    <h5 class="fw-bold mb-1">User</h5>
+                    <p class="text-muted small mb-3">user@luarperpus.com</p>
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-primary" id="accPoints">1.850</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Poin</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-success" id="accBooks">4</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Buku Selesai</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2 bg-light rounded-3">
+                                <h6 class="fw-bold mb-0 text-warning" id="accRanks">#4</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">Leaderboard</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Beri Rating -->
+    <div class="modal fade" id="ratingModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center px-4 pt-0 pb-4">
+                    <h5 class="fw-bold mb-1">Beri Rating</h5>
+                    <p class="small text-muted mb-3" id="ratingBookTitle"></p>
+
+                    <div class="rating-stars mb-3" id="ratingStars">
+                        <i class="bi bi-star" data-value="1" onclick="App.pickRating(1)"></i>
+                        <i class="bi bi-star" data-value="2" onclick="App.pickRating(2)"></i>
+                        <i class="bi bi-star" data-value="3" onclick="App.pickRating(3)"></i>
+                        <i class="bi bi-star" data-value="4" onclick="App.pickRating(4)"></i>
+                        <i class="bi bi-star" data-value="5" onclick="App.pickRating(5)"></i>
+                    </div>
+
+                    <button id="btnSubmitRating" class="btn btn-primary w-100 fw-bold" onclick="App.submitRating()" disabled>
+                        Kirim Rating
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

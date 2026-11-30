@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luarperpus</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+
+    <!-- Top Blue Navbar -->
+    <header class="top-navbar-blue">
+        <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo-box">
+                Luarperpus
+            </a>
+        </div>
+    </header>
+
+    <!-- App Layout: Sidebar + Main Content (Sesuai Rencana Sistem Admin Gambar 6) -->
+    <div class="app-layout-wrapper">
+        
+        <!-- SIDEBAR ADMINISTRATOR (Gambar 6) -->
+        <aside class="app-sidebar">
+            <a href="admin-dashboard.html" class="sidebar-btn active">
+                <i class="bi bi-speedometer2"></i> DASHBOARD
+            </a>
+            <a href="admin-moderasi.html" class="sidebar-btn">
+                <i class="bi bi-shield-exclamation"></i> MODERASI
+            </a>
+            <a href="admin-laporan.html" class="sidebar-btn">
+                <i class="bi bi-clipboard-data"></i> LAPORAN
+            </a>
+            <a href="admin-perpustakaan.html" class="sidebar-btn">
+                <i class="bi bi-bookshelf"></i> PERPUSTAKAAN
+            </a>
+
+            <!-- AKUN Button (at bottom) -->
+            <a href="#" class="sidebar-btn sidebar-btn-account" data-bs-toggle="modal" data-bs-target="#adminAccountModal">
+                <i class="bi bi-person-fill-lock"></i> AKUN
+            </a>
+        </aside>
+
+        <!-- MAIN CONTENT (Sesuai Gambar 6) -->
+        <main class="app-main-content">
+            
+            <h2 class="content-section-title mb-1">Dashboard</h2>
+            <h5 class="fw-bold text-secondary mb-3">Pengguna:</h5>
+
+            <!-- 4 KARTU STATISTIK (Persis Gambar 6) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-label">Pengunjung hari ini</div>
+                        <div class="stat-number">1000 orang</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-label">Pengguna hari ini</div>
+                        <div class="stat-number">500 orang</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-label">Laporan hari ini</div>
+                        <div class="stat-number text-danger">3 laporan</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="admin-stat-card">
+                        <div class="stat-label">Tantangan hari ini</div>
+                        <div class="stat-number text-success">4 aktif</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALISIS TREN HARI INI (Persis Gambar 6) -->
+            <div class="admin-box-gray">
+                Analisis tren hari ini:
+            </div>
+            <div class="card border-0 shadow-sm p-4 mb-4 bg-white rounded-3">
+                <div style="height: 280px; position: relative;">
+                    <canvas id="chartAdminTrends"></canvas>
+                </div>
+            </div>
+
+            <!-- BUKU TERPOPULER HARI INI (Persis Gambar 6) -->
+            <div class="admin-box-gray">
+                Buku terpopuler hari ini:
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="p-3 bg-white rounded-3 shadow-sm border-start border-4 border-warning">
+                        <span class="badge bg-warning text-dark mb-1"># 1</span>
+                        <h6 class="fw-bold mb-0 text-dark">A Game of Thrones</h6>
+                        <small class="text-muted">76.945 disukai <br> 2.839.672 pembaca</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white rounded-3 shadow-sm border-start border-4 border-primary">
+                        <span class="badge bg-primary mb-1"># 2</span>
+                        <h6 class="fw-bold mb-0 text-dark">A Gentleman in Moscow</h6>
+                        <small class="text-muted">74.990 disukai <br> 719.772 pembaca</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white rounded-3 shadow-sm border-start border-4 border-success">
+                        <span class="badge bg-success mb-1"># 3</span>
+                        <h6 class="fw-bold mb-0 text-dark">My Friends</h6>
+                        <small class="text-muted">86.659 disukai <br> 661.982 pembaca</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOPIK TERPOPULER HARI INI (Persis Gambar 6) -->
+            <div class="admin-box-gray">
+                Topik terpopuler hari ini:
+            </div>
+            <div class="card border-0 shadow-sm p-3 bg-white rounded-3">
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-light text-primary border fs-6 p-2">#BedahBuku: Membaca Semesta: Fisika di Sekitar Kita (42 Suka, 1 Balasan)</span>
+                    <span class="badge bg-light text-primary border fs-6 p-2">#Tantangan2026: Maraton 24 Buku</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Akun Admin -->
+    <div class="modal fade" id="adminAccountModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Akun Administrator</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div class="p-3 bg-danger bg-opacity-10 text-danger rounded-circle d-inline-flex mb-3">
+                        <i class="bi bi-shield-lock-fill fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Admin</h5>
+                    <p class="text-muted small mb-3">admin@gmail.com</p>
+                    <div class="d-grid gap-2">
+                        <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

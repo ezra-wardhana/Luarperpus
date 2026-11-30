@@ -1,0 +1,561 @@
+:root {
+  --primary-blue: #0252b4; /* Biru khas banner wireframe */
+  --primary-blue-dark: #013b82;
+  --primary-blue-light: #2563eb;
+  --accent-orange: #f59e0b; /* Kuning emas preview buku */
+  --accent-coral: #ef4444; /* Aksen merah hasil 2 */
+  --accent-green: #10b981; /* Aksen hijau hasil 3 */
+  --sidebar-bg: #94a3b8; /* Abu-abu khas wireframe sidebar */
+  --sidebar-hover: #64748b;
+  --sidebar-active: #0252b4;
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --navbar-h: 58px;
+}
+
+body {
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Top Banner Navbar (Sesuai Desain "LOGO" & "NAVBAR" Biru)
+   ========================================================================== */
+.top-navbar-blue {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 3px 10px rgba(2, 82, 180, 0.25);
+  z-index: 1050;
+  top: 0;
+  position: sticky;
+}
+
+.top-navbar-blue .logo-box {
+  background-color: rgba(255, 255, 255, 0);
+  color: white;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-navbar-blue .nav-link-white {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.top-navbar-blue .nav-link-white:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.top-navbar-blue .btn-auth-pill {
+  background-color: white;
+  color: var(--primary-blue);
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 3px 18px;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.top-navbar-blue .btn-auth-pill:hover {
+  background-color: #eeab37;
+  color: var(--primary-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Intro Page Specific (Landing / Gambar 1, 2, 3)
+   ========================================================================== */
+.intro-container {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+}
+
+.intro-desc-box {
+  color: #1e293b;
+  font-weight: 700;
+  padding: 1.25rem 2rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.search-bar-wrap {
+  background-color: #cbd5e100;
+  border-radius: 50px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 2px 8px rgba(56, 117, 203, 0.6);
+  width: 75%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-bar-input {
+  background-color: white;
+  border: 2px solid #94a3b8;
+  border-radius: 50px;
+  padding: 0.75rem 2.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  width: 100%;
+}
+
+.search-bar-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(2, 82, 180, 0.2);
+}
+
+/* Hasil Card (Gambar 1) */
+.hasil-card {
+  background-color: #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hasil-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(14, 10, 46, 0.12);
+  background-color: #c6defb;
+}
+
+.hasil-cover-box {
+  width: 130px;
+  height: 170px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-color-1 {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.cover-color-2 {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+.cover-color-3 {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.cover-color-4 {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-card-cover {
+    overflow: hidden;
+}
+
+.book-card-rank {
+    z-index: 2;
+}
+
+/* Preview Buku Carousel (Gambar 2 & 5) */
+.preview-book-wrapper {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+  margin-top: 2rem;
+}
+
+.preview-pages-box {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.preview-nav-arrows {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.btn-arrow {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: white;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.45);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Sidebar & Multi-Page Layout (Gambar 4 & 6)
+   ========================================================================= */
+.app-layout-wrapper {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--navbar-h));
+}
+
+.app-sidebar {
+  width: 250px;
+  background-color: #94a3b8; /* Abu-abu sesuai wireframe */
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+  position: sticky;
+  top: var(--navbar-h);
+  align-self: flex-start;
+  height: calc(100vh - var(--navbar-h));
+  height: calc(100dvh - var(--navbar-h));
+}
+
+.sidebar-btn {
+  background-color: rgba(255, 255, 255, 0);
+  color: black;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.85rem 1.25rem;
+  border-radius: 6px;
+  margin-bottom: 0.85rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.sidebar-btn:hover {
+  background-color: #f1f5f9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  color: var(--primary-blue);
+  transform: translateX(3px);
+}
+
+.sidebar-btn.active {
+  background-color: var(--primary-blue);
+  color: white;
+  box-shadow: 0 3px 8px rgba(2, 82, 180, 0.3);
+}
+
+.sidebar-btn-account {
+  margin-top: auto;
+  background-color: #0f172a;
+  color: white;
+}
+
+.sidebar-btn-account:hover {
+  background-color: #1e293b;
+  color: var(--accent-orange);
+}
+
+.app-main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.5rem;
+  min-height: calc(100vh - var(--navbar-h));
+  background-color: #f8fafc;
+}
+
+/* Section Header Style */
+.content-section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+}
+
+.content-section-subtitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.separator-line {
+  height: 8px;
+  background-color: #cbd5e1;
+  border-radius: 4px;
+  margin: 2.5rem 0;
+  border: none;
+}
+
+/* ==========================================================================
+   Admin Dashboard KPI Cards (Gambar 6)
+   ========================================================================== */
+.admin-stat-card {
+  background-color: #cbd5e1; /* Warna abu-abu kartu sesuai wireframe */
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s;
+  height: 100%;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.admin-stat-card .stat-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.admin-stat-card .stat-number {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+.admin-box-gray {
+  background-color: #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #1e293b;
+}
+
+/* Responsive Sidebar for Mobile */
+@media (max-width: 991px) {
+  .app-layout-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .sidebar-btn {
+    margin-bottom: 0;
+    white-space: nowrap;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+  }
+  .sidebar-btn-account {
+    margin-top: 0;
+  }
+  .app-main-content {
+    min-height: 0;
+  }
+}
+
+/* Kartu buku rekomendasi */
+.book-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.book-card-cover {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  position: relative;
+}
+
+.book-card-rank {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.book-card-body {
+  padding: 0.85rem 1rem;
+}
+
+.book-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.book-detail-cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(135deg, #0252b4, #2563eb);
+}
+
+/* With a cover image, the image is a normal block and the container wraps it */
+.book-detail-cover .cover-img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hide the placeholder icon when there is an image */
+.book-detail-cover:has(img) > i {
+  display: none;
+}
+
+/* No cover (or the image failed to load): gradient box with the icon */
+.book-detail-cover:not(:has(img)) {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content .btn-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  margin: 0;
+  background-size: 0.9rem;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.modal-content .btn-close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.book-synopsis {
+  background-color: #eaeaea;
+  padding: 3%;
+  border-radius: 10px;
+  text-align: start;
+}
+
+.rating-stars {
+  font-size: 2.25rem;
+  color: #f59e0b;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.rating-stars i {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.rating-stars i:hover {
+  transform: scale(1.15);
+}
+
+.preview-cover-wrapper {
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    line-height: 0;
+}
+
+.preview-cover-img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    border-radius: 20px;
+}

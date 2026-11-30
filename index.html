@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luarperpus</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  
+  <body>
+    <header class="top-navbar-blue">
+      <div class="container d-flex justify-content-between align-items-center">
+        <!-- LOGO -->
+        <a href="index.html" class="logo-box">
+          Luarperpus
+        </a>
+
+        <button class="btn-auth-pill" onclick="App.openLoginModal('Akses Akun')">
+          Sign In
+        </button>
+      </div>
+    </header>
+
+    <!--  -->
+    <main class="intro-container" id="introSection">
+      <div class="intro-desc-box">
+        Yuk mulai membaca! <br />
+        <span class="fw-normal fs-6">
+          Luarperpus merupakan perpustakaan digital yang bisa kamu akses kapan dan di mana saja.
+        </span>
+      </div>
+
+      <!-- search bar -->
+      <div class="search-bar-wrap">
+        <div class="input-group">
+          <input
+            type="text"
+            id="introSearchInput"
+            class="search-bar-input border-0"
+            placeholder='Ingin cari buku apa?'
+          />
+        </div>
+      </div>
+
+      <!-- 3. HASIL 1 & HASIL 2 GRID -->
+      <section id="searchResultsSection" class="d-none mb-4">
+        <h4 class="content-section-subtitle">Hasil Pencarian</h4>
+        <div class="row" id="introHasilContainer"></div>
+      </section>
+
+      <!-- Rekomendasi (tampil saat search bar kosong) -->
+      <div id="recommendationSections">
+        <section class="mb-4">
+          <h4 class="content-section-subtitle">
+            Terpopuler Minggu Ini
+          </h4>
+          <div class="row g-3" id="weeklyBooksContainer"></div>
+        </section>
+
+        <section class="mb-4">
+          <h4 class="content-section-subtitle">
+            <i class="bi bi-calendar-star text-warning me-2"></i>Rilis Terbaru
+          </h4>
+          <div class="row g-3" id="newestRelease"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================================================
+         Modal: Masuk untuk Membuka Fitur (Sesuai Gambar 3 & 7)
+         ========================================================================= -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 16px">
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body px-4 pt-0 pb-4 text-center">
+            <h4 class="fw-bold text-dark mb-1">Masuk untuk mengakses fitur</h4>
+            <!-- Form Email & Password (Gambar 3) -->
+            <form onsubmit="event.preventDefault(); App.handleLogin();">
+              <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">Email</label>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="form-control py-2"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+
+              <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted">Password</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-control py-2"
+                  placeholder="Password"
+                  required
+                />
+              </div>
+
+              <!-- Pesan error login -->
+              <div id="loginError" class="alert alert-danger py-2 small d-none" role="alert">
+                Email atau password salah.
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-2">
+                Masuk
+              </button>
+
+              <div class="small text-muted mb-2">
+                Belum punya akun?
+                <a
+                  href="#"
+                  class="fw-bold text-primary text-decoration-none"
+                  onclick=""
+                  >Daftar</a
+                >
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- detail buku ketika di klik -->
+    <div class="modal fade" id="bookDetailModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 16px">
+          <div class="modal-header border-0 pb-0">
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body px-4 pt-0 pb-4">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div id="bookDetailCover" class="book-detail-cover">
+                  <i class="bi bi-book fs-1"></i>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <h3 class="fw-bold text-dark mb-1 pe-5" id="bookDetailTitle"></h3>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                    <p class="text-secondary fw-semibold mb-0" id="bookDetailAuthorYear"></p>
+                    <span class="text-muted">∙</span>
+                    <span class="fw-semibold">
+                        <i class="bi bi-star-fill text-warning me-1"></i><span id="bookDetailRating"></span>
+                    </span>
+                </div>
+                <p class="small text-muted mb-4" id="bookDetailMeta"></p>
+
+                <p class="text-dark book-synopsis" id="bookDetailSynopsis"></p>
+
+                <div class="d-flex flex-wrap gap-3 mb-3 small fw-semibold">
+                  <span><i class="bi bi-eye text-secondary me-1"></i><span id="bookDetailViews"></span></span>
+                  <span><i class="bi bi-heart-fill text-danger me-1"></i><span id="bookDetailLikes"></span></span>
+                  <span><i class="bi bi-bookmark-star-fill text-warning me-1"></i><span id="bookDetailSaved"></span></span>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                  <button class="btn btn-primary fw-bold" onclick="App.requireLoginFromDetail()">
+                    Baca Selengkapnya
+                  </button>
+                  <button class="btn btn-outline-danger" onclick="App.requireLoginFromDetail('SUKAI BUKU')">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                  <button class="btn btn-outline-primary" onclick="App.requireLoginFromDetail('DISKUSI BUKU')">
+                    <i class="bi bi-chat-left-dots"></i>
+                  </button>
+                  <button class="btn btn-outline-warning" onclick="App.requireLoginFromDetail('SIMPAN KE FAVORIT')">
+                    <i class="bi bi-bookmark-star"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
