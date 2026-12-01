@@ -4,18 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luarperpus</title>
-    <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Top Blue Navbar -->
+    <!-- navbar -->
     <header class="top-navbar-blue">
         <div class="container-fluid px-3 d-flex justify-content-between align-items-center">
             <a href="index.html" class="logo-box">
@@ -29,10 +25,10 @@
         </div>
     </header>
 
-    <!-- App Layout: Sidebar + Main Content (Gambar 4 & 5) -->
+    <!-- sidebar + main content -->
     <div class="app-layout-wrapper">
         
-        <!-- SIDEBAR PENGGUNA -->
+        <!-- sidebar -->
         <aside class="app-sidebar">
             <a href="user-beranda.html" class="sidebar-btn">
                 <i class="bi bi-house-door-fill"></i> BERANDA
@@ -54,14 +50,14 @@
             </a>
         </aside>
 
-        <!-- MAIN CONTENT (Sesuai Rencana Sistem - Pengguna: Tampilan Preview Buku, Gambar 5) -->
+        <!-- main content -->
         <main class="app-main-content">
             
-            <!-- Preview Card Wrapper Sesuai Gambar 5 -->
+            <!-- Preview Card Wrapper -->
             <div class="preview-book-wrapper mt-2">
                 <div class="row align-items-center">
                     
-                    <!-- Sisi Kiri: -->
+                    <!-- Sisi Kiri -->
                     <div class="col-lg-4 mb-4 mb-lg-0">
                         <div class="d-flex justify-content-center">
                             <img id="previewCoverImage"
@@ -72,7 +68,7 @@
                         </div>
                     </div>
 
-                    <!-- Sisi Kanan: JUDUL, PENULIS, DLL (7rb disukai) & Fitur Khusus Pengguna -->
+                    <!-- Sisi Kanan -->
                     <div class="col-lg-8">
                         <div class="p-4 bg-white rounded-3 shadow-sm">
                             <h3 class="fw-bold text-dark mb-1" id="previewTitleText">Bumi Manusia</h3>
@@ -82,25 +78,25 @@
                                 Sinopsis lengkap buku...
                             </p>
 
-                            <!-- Kotak Fitur Khusus Pengguna Sesuai Outline -->
+                            <!-- interractions -->
                             <div class="p-3 bg-light rounded-3 mb-3 border">
                                 <div class="d-flex flex-wrap gap-3">
-                                    <!-- Like + jumlah like -->
+                                    <!-- like + jumlah like -->
                                     <button class="btn btn-outline-danger text-dark fw-bold py-2" id="btnLike" onclick="App.handleLikeCurrentBook()">
                                         <i class="bi bi-heart me-1"></i><span id="previewLikesCount">0</span>
                                     </button>
 
-                                    <!-- Diskusi -->
+                                    <!-- diskusi -->
                                     <button class="btn btn-outline-primary fw-bold py-2" onclick="App.goToDiscussionCurrentBook()">
                                         <i class="bi bi-chat-left-dots"></i>
                                     </button>
 
-                                    <!-- Rating -->
+                                    <!-- rating -->
                                     <button id="btnRateBook" class="btn btn-outline-warning text-dark fw-bold py-2" onclick="App.openRatingModal()">
                                         <i class="bi bi-star me-1"></i><span id="previewRatingValue">-</span>
                                     </button>
 
-                                    <!-- Simpan -->
+                                    <!-- simpan -->
                                     <button id="btnSaveFavorite" class="btn btn-outline-warning fw-bold py-2" onclick="App.handleSaveCurrentBook()">
                                         <i class="bi bi-bookmark-plus me-2"></i> SIMPAN
                                     </button>
@@ -118,7 +114,7 @@
         </main>
     </div>
 
-    <!-- Modal Profil Akun Pengguna -->
+    <!-- modal profil akun user -->
     <div class="modal fade" id="userAccountModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow">
@@ -158,7 +154,7 @@
         </div>
     </div>
 
-    <!-- Modal Beri Rating -->
+    <!-- modal beri rating -->
     <div class="modal fade" id="ratingModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content border-0 shadow">
