@@ -1,8 +1,3 @@
-/**
- * Luarperpus - Multi-Page Application Controller
- * Mengelola fungsionalitas di seluruh halaman web (Intro, User, dan Admin).
- */
-
 const App = {
   // Current Preview Carousel Index (1 or 2)
   previewPage: 1,
@@ -42,9 +37,7 @@ const App = {
     }
   },
 
-  // =========================================================================
-  // 1. INTRO PAGE (Gambar 1, 2, 3)
-  // =========================================================================
+  // 1. INTRO PAGE
   initIntroPage() {
     const books = DB.get(STORAGE_KEYS.BOOKS);
 
@@ -76,7 +69,6 @@ const App = {
       });
     }
 
-    // Buku #1 jadi preview utama pas web dibuka
     const topBook = [...books].sort(
       (a, b) => this.getViews(b, "week") - this.getViews(a, "week"),
     )[0];
@@ -251,7 +243,6 @@ const App = {
     this.currentPreviewBookId = bookId;
     this.previewPage = 1;
     this.updateIntroPreviewCard();
-    // Scroll halus ke area preview
     document
       .getElementById("introPreviewSection")
       .scrollIntoView({ behavior: "smooth" });
@@ -302,7 +293,7 @@ const App = {
     this.updateIntroPreviewCard();
   },
 
-  // Modal Masuk untuk Membuka Fitur (Gambar 3 & 7)
+  // Modal Masuk untuk Membuka Fitur
   openLoginModal(targetFeature = "Fitur Pengguna") {
     const modalEl = document.getElementById("loginModal");
     if (modalEl) {
@@ -362,9 +353,7 @@ const App = {
     window.location.href = "admin-dashboard.html";
   },
 
-  // =========================================================================
-  // 2. USER: BERANDA PENGGUNA (Gambar 4)
-  // =========================================================================
+  // 2. USER: BERANDA PENGGUNA
   initUserBeranda() {
     const books = DB.get(STORAGE_KEYS.BOOKS);
     const continueReading = DB.get(STORAGE_KEYS.USER_LIBRARY);
@@ -471,9 +460,7 @@ const App = {
     }
   },
 
-  // =========================================================================
   // 3. USER: TAMPILAN PREVIEW BUKU (Gambar 2 & 5)
-  // =========================================================================
   initUserPreview() {
     const params = new URLSearchParams(window.location.search);
     let bookId =
@@ -689,9 +676,7 @@ const App = {
     window.location.href = `user-diskusi.html?bookId=${this.currentPreviewBookId}`;
   },
 
-  // =========================================================================
-  // 4. USER: TANTANGAN MEMBACA & LEADERBOARD (Outline Image 8 Fitur 3)
-  // =========================================================================
+  // 4. USER: TANTANGAN MEMBACA & LEADERBOARD
   initUserTantangan() {
     const challenges = DB.get(STORAGE_KEYS.CHALLENGES);
     const container = document.getElementById("userChallengesList");
@@ -802,9 +787,7 @@ const App = {
     location.reload();
   },
 
-  // =========================================================================
   // 5. USER: FORUM DISKUSI
-  // =========================================================================
   initUserDiskusi() {
     const discussions = DB.get(STORAGE_KEYS.DISCUSSIONS);
     const container = document.getElementById("userDiscussionsFeed");
@@ -945,9 +928,7 @@ const App = {
     }[c]));
   },
 
-  // =========================================================================
   // 6. USER: PERPUSTAKAAN & DISIMPAN
-  // =========================================================================
   initUserPerpustakaan() {
     const books = DB.get(STORAGE_KEYS.BOOKS);
     const container = document.getElementById("userPerpustakaanGrid");
@@ -1051,10 +1032,7 @@ const App = {
     set('accRank', '#' + me.rank);
   },
 
-
-  // =========================================================================
-  // 7. ADMINISTRATOR DASHBOARD (Gambar 6 & 9)
-  // =========================================================================
+  // 7. ADMINISTRATOR DASHBOARD
   initAdminDashboard() {
     // Render Chart.js Tren Hari Ini jika canvas tersedia
     const ctx = document.getElementById("chartAdminTrends");
@@ -1221,7 +1199,7 @@ const App = {
     this.renderAdminChallenges();
   },
 
-  // 9. ADMINISTRATOR PERPUSTAKAAN (Image 9 Fitur 4)
+  // 9. ADMINISTRATOR PERPUSTAKAAN
   initAdminPerpustakaan() {
     const books = DB.get(STORAGE_KEYS.BOOKS);
     const tbody = document.getElementById("adminPerpustakaanTableBody");
