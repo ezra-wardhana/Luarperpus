@@ -31,9 +31,7 @@ body {
   min-height: 100vh;
 }
 
-/* ==========================================================================
-   Top Banner Navbar (Sesuai Desain "LOGO" & "NAVBAR" Biru)
-   ========================================================================== */
+/* Top Banner Navbar */
 .top-navbar-blue {
   background-color: var(--primary-blue);
   color: white;
@@ -90,9 +88,7 @@ body {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* ==========================================================================
-   Intro Page Specific (Landing / Gambar 1, 2, 3)
-   ========================================================================== */
+/* Intro Page Specific  */
 .intro-container {
   max-width: 1100px;
   margin: 2.5rem auto;
@@ -135,7 +131,7 @@ body {
   box-shadow: 0 0 0 3px rgba(2, 82, 180, 0.2);
 }
 
-/* Hasil Card (Gambar 1) */
+/* Hasil Card */
 .hasil-card {
   background-color: #cbd5e1;
   border-radius: 8px;
@@ -203,7 +199,7 @@ body {
     z-index: 2;
 }
 
-/* Preview Buku Carousel (Gambar 2 & 5) */
+/* Preview Buku Carousel */
 .preview-book-wrapper {
   background-color: #cbd5e1;
   border-radius: 10px;
@@ -252,9 +248,7 @@ body {
   transform: scale(1.1);
 }
 
-/* ==========================================================================
-   Sidebar & Multi-Page Layout (Gambar 4 & 6)
-   ========================================================================= */
+/* Sidebar & Multi-Page Layout */
 .app-layout-wrapper {
   display: flex;
   align-items: flex-start;
@@ -263,7 +257,7 @@ body {
 
 .app-sidebar {
   width: 250px;
-  background-color: #94a3b8; /* Abu-abu sesuai wireframe */
+  background-color: #94a3b8;
   padding: 1.5rem 1rem;
   display: flex;
   flex-direction: column;
@@ -349,9 +343,7 @@ body {
   border: none;
 }
 
-/* ==========================================================================
-   Admin Dashboard KPI Cards (Gambar 6)
-   ========================================================================== */
+/* Admin Dashboard Cards */
 .admin-stat-card {
   background-color: #cbd5e1; /* Warna abu-abu kartu sesuai wireframe */
   border-radius: 8px;
@@ -478,7 +470,6 @@ body {
   background: linear-gradient(135deg, #0252b4, #2563eb);
 }
 
-/* With a cover image, the image is a normal block and the container wraps it */
 .book-detail-cover .cover-img {
   position: static;
   display: block;
@@ -486,12 +477,10 @@ body {
   height: auto;
 }
 
-/* Hide the placeholder icon when there is an image */
 .book-detail-cover:has(img) > i {
   display: none;
 }
 
-/* No cover (or the image failed to load): gradient box with the icon */
 .book-detail-cover:not(:has(img)) {
   height: 260px;
   display: flex;
