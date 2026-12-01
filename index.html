@@ -4,22 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Luarperpus</title>
-    <!-- Bootstrap 5.3 CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <!-- Bootstrap Icons -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
     />
-    <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
   
@@ -37,7 +33,7 @@
       </div>
     </header>
 
-    <!--  -->
+    <!-- deskripsi web -->
     <main class="intro-container" id="introSection">
       <div class="intro-desc-box">
         Yuk mulai membaca! <br />
@@ -58,13 +54,13 @@
         </div>
       </div>
 
-      <!-- 3. HASIL 1 & HASIL 2 GRID -->
+      <!-- hasil search -->
       <section id="searchResultsSection" class="d-none mb-4">
         <h4 class="content-section-subtitle">Hasil Pencarian</h4>
         <div class="row" id="introHasilContainer"></div>
       </section>
 
-      <!-- Rekomendasi (tampil saat search bar kosong) -->
+      <!-- rekomendasi -->
       <div id="recommendationSections">
         <section class="mb-4">
           <h4 class="content-section-subtitle">
@@ -82,9 +78,7 @@
       </div>
     </main>
 
-    <!-- =========================================================================
-         Modal: Masuk untuk Membuka Fitur (Sesuai Gambar 3 & 7)
-         ========================================================================= -->
+    <!-- modal login -->
     <div class="modal fade" id="loginModal" tabindex="-1">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 16px">
@@ -98,7 +92,7 @@
 
           <div class="modal-body px-4 pt-0 pb-4 text-center">
             <h4 class="fw-bold text-dark mb-1">Masuk untuk mengakses fitur</h4>
-            <!-- Form Email & Password (Gambar 3) -->
+            <!-- form email & password  -->
             <form onsubmit="event.preventDefault(); App.handleLogin();">
               <div class="mb-3 text-start">
                 <label class="form-label small fw-bold text-muted">Email</label>
@@ -122,7 +116,7 @@
                 />
               </div>
 
-              <!-- Pesan error login -->
+              <!-- login  error -->
               <div id="loginError" class="alert alert-danger py-2 small d-none" role="alert">
                 Email atau password salah.
               </div>
